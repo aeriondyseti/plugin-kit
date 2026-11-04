@@ -10,8 +10,8 @@ revisit-when: Claude Code starts setting $COLUMNS in the hook environment (the p
 In `src/output/OutputBuilder.ts`: `detectWidth`. Hook scripts run as
 subprocesses of Claude Code, so `process.stdout.columns` is `undefined`
 (stdout is a pipe). We probe `process.stderr.columns` instead, which is
-often still attached to the terminal.
+often still attached to the terminal. This is surprising.
 
 ## Why it waits
 
-This works in practice but is surprising.
+This works in practice.

@@ -1,7 +1,7 @@
 ---
 title: Tool input typing
 raised-by: Kevin
-date: 2026-09-27
+date: 2026-04-22
 ---
 # Tool input typing
 

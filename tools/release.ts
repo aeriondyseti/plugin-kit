@@ -623,7 +623,7 @@ if (import.meta.main) {
     }
     runCheck(plan.root, plan.check);
     const sha = applyRelease(plan);
-    console.log(`release: committed ${sha} and tagged ${plan.tag}. Nothing was pushed; Kevin pushes with git push --follow-tags.`);
+    console.log(`release: committed ${sha} and tagged ${plan.tag}. Nothing was pushed; push with git push --follow-tags when the owner says so.`);
   } catch (e) {
     console.error(`release: refused: ${(e as Error).message}`);
     process.exit(1);

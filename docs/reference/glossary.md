@@ -25,7 +25,7 @@ The only home of the repo's words. A rename keeps its old word in "Not" until th
 | --- | --- | --- |
 | widget | A piece of state drawn the same way in hook output, mods and status lines: `text`, `counter`, `meter`, `clock`, `list`, `tags` | |
 | `hydrate` | The step that turns a widget description into elements with `onPress` closures; it runs in the drawing plugin | |
-| tags | The markup `OutputBuilder` renders: `<color:"red">`, `<bg:"yellow">`, `<bold>` … | |
+| tags | The markup `OutputBuilder` renders: `<color:"red">`, `<bg:"yellow">`, `<bold>` … Also the name of one widget type (`tags`); say "tag markup" where the two could be confused | |
 | vendored | Copied into a plugin by `vendor` or `add-kit --vendor`, marked "Do not edit", refreshed by re-running it | |
 | adapter | The `/adapter` subpath: runs hook logic written for scripts inside a mod | |
 | fixture | A recorded hook payload (`plugin-kit record`), replayed by `run` or turned into a module by `fixtures` | |

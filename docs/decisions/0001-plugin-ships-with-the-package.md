@@ -25,8 +25,13 @@ Proposed by the docs-migration agent on 2026-11-03; Kevin decides.
 - **One component.** The plugin ships with the package: one `CHANGELOG.md` at the root, one tag series
   `vX.Y.Z`. `plugin.json` keeps its own `version`, bumped by `plugin-kit release --plugin plugin` when `plugin/`
   changed, and the `aeriondyseti-plugins` entry is pinned to the package's tag.
-- **Two components.** A changelog of its own in `plugin/` and `plugin-vX.Y.Z` tags for the plugin; the package would then also
-  need a prefixed tag series, since such a repo has no unprefixed version tags.
+- **One component, versions in lockstep.** As above, but `plugin.json` always carries the package's version.
+  Simpler to read, but it would move the plugin from 0.1.1 to the package's 2.x at once, and bump the version
+  the marketplace shows users on releases that never touched `plugin/`.
+- **Two components.** A changelog of its own in `plugin/` and `plugin-vX.Y.Z` tags for the plugin; the package
+  would then also need a prefixed tag series, since such a repo has no unprefixed version tags. This is what the
+  docs-process design's survey suggested for plugin-kit ("per-component tags (`plugin-v…`)"); this record departs
+  from it for the reasons below.
 
 ## Decision Outcome
 
@@ -43,7 +48,10 @@ One component: the plugin ships with the package, as the release flow already do
 ### Consequences
 
 - The plugin's changes are recorded in the root `CHANGELOG.md`, under the package version that carries them.
-- `plugin.json`'s `version` is a second version file, not a tag series: it moves only when `plugin/` changes.
+- `plugin.json`'s `version` is a second version file, not a tag series: it moves only when `plugin/` changes,
+  and `plugin-kit release --plugin` bumps it by the same kind as the package (major, minor or patch). It is
+  still 0.x, so the first package MAJOR that touches `plugin/` would take it to 1.0.0; whether that is meant
+  is open, to be settled in a new record before that release.
 
 ## More Information
 

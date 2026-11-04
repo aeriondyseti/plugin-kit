@@ -25,6 +25,8 @@ writing hook scripts, mods and status lines. The full picture is in `docs/refere
 | Glossary | The domain terms, and the words not to use | `docs/reference/glossary.md` |
 | Release workflow | Publishes a pushed tag to npm and creates the GitHub release | `.github/workflows/release.yml` |
 | Docs check | Checks ids, statuses, cited paths, the decision index | `tools/docs-check.ts` |
+| Release | This repo's own release command, `plugin-kit release` (see "Versions and release"); not the shared `tools/release.ts` | `src/release/` |
+| Owner | Accepts proposed records; docs-check names the index section after it | `Kevin` |
 
 ## Folder tree
 
@@ -41,8 +43,8 @@ tools/           docs-check.ts, changelog-links.ts, release.ts (shared copies)
 
 ## Commands
 
-The full check (needs no keys, model calls, outside services or live sessions; it is what CI runs, plus the docs
-check):
+The full check (needs no keys, model calls, outside services or live sessions; a superset of what the release
+workflow runs):
 
 ```
 npm ci
@@ -81,7 +83,8 @@ For anything bigger than a one-line fix:
 3. **Run `npm test` and `npx tsc --noEmit`**: green before moving on.
 4. **Run the simplify analysis** (below). Fix anything it turns up.
 
-One task at a time keeps the review surface small and surfaces bad designs while they're cheap to change.
+Don't batch several features into one task. One at a time keeps the review surface small and surfaces bad
+designs while they're cheap to change.
 
 ### The simplify analysis
 
@@ -165,7 +168,7 @@ visible; a real deferral becomes a file in `plan/debt/`.
 
 ### When you finish something
 
-- Green full check (above); `npx tsc -p examples/tsconfig.json` too if you touched examples.
+- Green full check (above).
 - User-visible changes → `CHANGELOG.md` under `[Unreleased]`.
 
 ### The docs process
@@ -194,7 +197,8 @@ Release steps:
 1. `npm run build && npm test && npm run typecheck && npm run plugin:check`, and `npm pack --dry-run` — review the
    file list.
 2. `node dist/cli.js release <patch|minor|major> --dry-run`, then without `--dry-run`. It bumps `package.json`
-   and the lockfile, moves `[Unreleased]` to a dated section (with its link reference), commits `Release x.y.z`
+   and the lockfile, moves `[Unreleased]` to a dated section (adding a `releases/tag` link for it, where
+   `tools/changelog-links.ts` writes compare links), commits `Release x.y.z`
    and creates the annotated tag (`--follow-tags` skips lightweight ones). If `plugin/` changed, add
    `--plugin plugin --marketplace <path to aeriondyseti-plugins' .claude-plugin/marketplace.json>`: it bumps the
    plugin's version too and pins its marketplace entry (`ref`, `sha`, `version`) to the new tag.

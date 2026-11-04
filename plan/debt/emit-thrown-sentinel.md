@@ -10,9 +10,9 @@ revisit-when: the testing harness grows enough that the cleverness costs more th
 In `src/events/_emit.ts`: `_CAPTURED_SENTINEL`. `emitJson` calls
 `process.exit(0)` in production. Tests need to observe the emitted payload
 without exiting the test runner. We throw a symbol and let `testHook`
-catch it.
+catch it. A cleaner alternative would refactor `emitJson` to accept an
+explicit sink.
 
 ## Why it waits
 
-It's clever; it works; it's documented inline. A cleaner alternative
-would refactor `emitJson` to accept an explicit sink.
+It's clever; it works; it's documented inline.

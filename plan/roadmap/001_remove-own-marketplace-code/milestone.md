@@ -22,8 +22,9 @@ The old text says `doctor`'s cross-marketplace dependency checks and `add-kit`'s
 
 ## 4. Decisions it touches or supersedes
 
-ADR-0001 (proposed: `plugin/` ships with the package), whose release flow pins the plugin's
-`aeriondyseti-plugins` entry with `release --plugin --marketplace`. The old text keeps
+ADR-0001 (proposed: `plugin/` ships with the package), which pins the plugin's `aeriondyseti-plugins` entry
+to the package's tag; today `AGENTS.md`'s release steps do that with `release --plugin --marketplace`. The old
+text keeps
 `release --marketplace` "unless releases still pin their `aeriondyseti-plugins` entry through it"; this task
 settles which, against that record.
 
