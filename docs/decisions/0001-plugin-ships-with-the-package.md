@@ -1,6 +1,6 @@
 ---
 id: ADR-0001
-status: proposed
+status: accepted
 date: 2026-11-03
 decision-makers: [Kevin]
 made-in: trunk
