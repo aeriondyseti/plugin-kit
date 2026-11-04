@@ -1,7 +1,7 @@
 name: Release
 
 # Publishes to npm when a version tag is pushed, then creates the GitHub
-# release with that version's CHANGELOG section (see "Release" in CLAUDE.md).
+# release with that version's CHANGELOG section (see "Versions and release" in AGENTS.md).
 # Auth is npm trusted publishing (OIDC) — no NPM_TOKEN secret. It's configured
 # once on npmjs.com under the package's Settings → Trusted Publisher, pointing
 # at this repo and this workflow file.

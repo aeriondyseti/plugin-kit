@@ -1,6 +1,6 @@
 # Contributing
 
-[`CLAUDE.md`](https://github.com/aeriondyseti/plugin-kit/blob/main/CLAUDE.md)
+[`AGENTS.md`](https://github.com/aeriondyseti/plugin-kit/blob/main/AGENTS.md)
 is the full guide: the development loop, the simplify analysis, coding
 conventions and release steps. This page is the map.
 
@@ -20,7 +20,9 @@ conventions and release steps. This page is the map.
 | `src/testing.ts` | the `/testing` subpath |
 | `plugin/` | the plugin-kit Claude Code plugin |
 | `plugin/hooks/kit/` | generated copies of the widget code; don't edit |
-| `docs/` | these pages, published to the wiki |
+| `docs/` | these pages, published to the wiki; `docs/decisions/` and `docs/reference/` (decisions, design, glossary) are not |
+| `plan/` | committed work, ideas and known shortcuts, one file each |
+| `tools/` | the docs check and changelog links |
 | `scripts/` | sync scripts (plugin copies, wiki), release notes |
 | `examples/hooks/` | runnable example hooks with tests |
 
@@ -32,6 +34,7 @@ npm run typecheck    # source, plus the $.kit contract against src/widgets
 npx tsc -p examples/tsconfig.json
 npm run plugin:check # claude plugin validate + claude plugin test (needs Claude Code)
 npm run hooktypes:check # our hook input types against Claude Code's own
+bun tools/docs-check.ts # plan/, docs/decisions/, cited paths, CHANGELOG format
 ```
 
 ## Changing widget code
@@ -63,7 +66,7 @@ links to repository files are full GitHub URLs, so they work in both places.
 
 ## Releasing
 
-Follow "Release" in `CLAUDE.md`. The repo releases itself with its own
+Follow "Versions and release" in `AGENTS.md`. The repo releases itself with its own
 [`plugin-kit release`](Tooling.md#release-plugin-kit-release) (version bump,
 CHANGELOG, commit, annotated tag, and the marketplace pin when `plugin/`
 changed); pushing the tag runs the release workflow, which publishes to npm
