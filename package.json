@@ -47,9 +47,7 @@
         "src/mod-testing/index.ts",
         "examples",
         "README.md",
-        "CHANGELOG.md",
-        "ROADMAP.md",
-        "TECH-DEBT.md"
+        "CHANGELOG.md"
     ],
     "license": "MIT",
     "keywords": [

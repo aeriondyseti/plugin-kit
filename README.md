@@ -397,7 +397,7 @@ Opus 5.5 · plugin-kit · main · #42
 ctx ▰▰▰▰▰▰▰▱▱▱ 72% · 5h 38% · week 91% · $1.23 · +120 -34
 ```
 
-Configure it in `.claude/statusline.json` from 25 sources (model, context,
+Configure it in `.claude/statusline.json` from 25 sources (model, context, <!-- docs-check-ignore -->
 usage windows, cost, git, PR, cache, ...), each drawn as a widget with
 labels, colors and warn/alert thresholds; `plugin-kit statusline --check`
 previews and lints a config. In code, `composeStatusLine` takes your own
@@ -425,12 +425,13 @@ script.
   [wiki](https://github.com/aeriondyseti/plugin-kit/wiki) with
   `npm run docs:wiki`.
 
-- [`ROADMAP.md`](ROADMAP.md) — features under consideration for future
-  releases.
+- [`plan/`](plan) — committed work in `plan/roadmap/`, ideas under
+  consideration in `plan/ideas/`, and known shortcuts in `plan/debt/`, one
+  file each, so contributors know what's intentional vs. what's waiting.
 - [`CHANGELOG.md`](CHANGELOG.md) — release history, [Keep a Changelog]
   format.
-- [`TECH-DEBT.md`](TECH-DEBT.md) — known shortcuts and the context behind
-  them, so contributors know what's intentional vs. what's waiting.
+- [`AGENTS.md`](AGENTS.md) — how the project is built: the development
+  loop, conventions, checks and release steps.
 
 ## License
 

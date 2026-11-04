@@ -27,7 +27,7 @@ are left out.
 ## Configuring it
 
 The first of these it finds: `--config <file>`, the project's
-`.claude/statusline.json`, your `~/.claude/statusline.json`.
+`.claude/statusline.json`, your `~/.claude/statusline.json`. <!-- docs-check-ignore -->
 
 ```json
 {

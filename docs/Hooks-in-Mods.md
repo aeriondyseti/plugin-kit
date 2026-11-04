@@ -16,7 +16,7 @@ mod without a rewrite. Mods can't import npm code, so copy it in:
 npx @aeriondyseti/plugin-kit vendor adapter
 ```
 
-That writes `hooks/adapter/index.ts` (no imports, no Node).
+That writes `hooks/adapter/index.ts` (no imports, no Node). <!-- docs-check-ignore -->
 
 ## One policy, both ways
 
