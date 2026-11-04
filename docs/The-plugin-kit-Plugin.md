@@ -57,6 +57,6 @@ It's session state, so lists start folded in a new session.
 ## Types
 
 A plugin that depends on plugin-kit gets its contract in
-`.claude-plugin/types/plugin-kit/index.d.ts`: `Kit`, `KitWidget` and the
+`.claude-plugin/types/plugin-kit/index.d.ts`: `Kit`, `KitWidget` and the <!-- docs-check-ignore -->
 per-type `Kit*Widget`s, `KitUiElement`, `KitRenderArgs`, `KitParseResult`,
 `KitGlyphs`. They mirror the [Widgets](Widgets.md) types.

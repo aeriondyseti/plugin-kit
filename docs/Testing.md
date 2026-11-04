@@ -61,7 +61,7 @@ files can only import the plugin's own files, so copy them in:
 npx @aeriondyseti/plugin-kit vendor testing
 ```
 
-That writes `tests/kit-testing/index.ts`.
+That writes `tests/kit-testing/index.ts`. <!-- docs-check-ignore -->
 
 ### Mounting
 

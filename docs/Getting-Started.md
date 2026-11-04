@@ -27,7 +27,7 @@ The quickest start: `npx @aeriondyseti/plugin-kit new hook PreToolUse`
 writes the hook and its test, and prints the settings entry
 ([Tooling](Tooling.md#start-plugin-kit-new)). By hand, it looks like this.
 
-`.claude/hooks/pre-tool-use.ts`:
+`.claude/hooks/pre-tool-use.ts`: <!-- docs-check-ignore -->
 
 ```ts
 #!/usr/bin/env node
