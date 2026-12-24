@@ -225,4 +225,3 @@ Release steps:
   Task: <NNN.NN>
   Agent: claude-code/<label>
   ```
-- Never push, tag a release by hand or delete a branch without Kevin's word.
